@@ -19,7 +19,7 @@ img {
 }
 
 div.intestazioni {
-    font-weight: 1000;
+    font-weight: bold;
     background-color: lightgray;
     font-size: larger;
 }

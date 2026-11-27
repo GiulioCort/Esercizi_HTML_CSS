@@ -1,3 +1,3 @@
 # Esercizi HTML e CSS
 
-Questa repo è soltanto una raccolta dei miei esercizi di **TPSI** del quarto anno di superiori.
+Questa repo è una raccolta dei miei esercizi di **TPSI** di HTML e JavaScript al quarto anno di superiori.

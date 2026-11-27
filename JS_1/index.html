@@ -1,0 +1,28 @@
+<!-- Js1: Modificare lo sfondo di un elemento div attraverso il click su un altro elemento -->
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina</title>
+</head>
+<body>
+    <div id="scatola" style="width: 300px; height: 200px;">
+
+    </div>
+    <button id="tasto">Cambia colore</button>
+
+    <script>
+        const scatola = document.getElementById("scatola");
+        
+        document.getElementById("tasto").onclick = function() {
+            if (scatola.style.backgroundColor == "black")
+                scatola.style.backgroundColor = "deeppink";
+            else 
+                scatola.style.backgroundColor = "black"
+        }
+        
+    </script>
+</body>
+</html>
