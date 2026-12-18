@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generatore di Scheda Profilo</title>
+</head>
+<body>
+    <h3>Profilo Studente</h3>
+    <button id="btn-genera">Mostra Scheda</button>
+    <button id="btn-pulisci">Nascondi Scheda</button>
+    <div id="scheda-box"></div>
+
+    <script>
+        const nome = "Mario";
+        const classe = "4B Inf.";
+        const media = 8.5;
+
+        const btnGen = document.querySelector("#btn-genera");
+        const btnPul = document.querySelector("#btn-pulisci");
+        const contenitore = document.querySelector("#scheda-box");
+
+        function mostra() {
+            contenitore.innerHTML = `
+                <h4>${nome}</h4>
+                <p>${classe}</p>
+                <p><strong>${media}</strong></p>
+            `;
+            contenitore.style.backgroundColor = "aliceblue";
+        }
+        btnGen.onclick = mostra;
+
+        function nascondi() {
+            contenitore.innerHTML = "";
+            contenitore.style.backgroundColor = "transparent";
+        }
+        btnPul.onclick = nascondi;
+    </script>
+</body>
+</html>

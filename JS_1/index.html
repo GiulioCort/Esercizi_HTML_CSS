@@ -1,28 +1,33 @@
-<!-- Js1: Modificare lo sfondo di un elemento div attraverso il click su un altro elemento -->
-
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pagina</title>
+    <title>JS 1</title>
 </head>
 <body>
-    <div id="scatola" style="width: 300px; height: 200px;">
-
-    </div>
-    <button id="tasto">Cambia colore</button>
+    <h3>La mia prima foto su JavaScript</h3>
+    <button id="like-btn">Like</button>
+    <p id="likes-count">Likes: 0</p>
+    <p id="status-msg"></p>
 
     <script>
-        const scatola = document.getElementById("scatola");
-        
-        document.getElementById("tasto").onclick = function() {
-            if (scatola.style.backgroundColor == "black")
-                scatola.style.backgroundColor = "deeppink";
-            else 
-                scatola.style.backgroundColor = "black"
+        let likes = 0;
+        const pulsante = document.getElementById("like-btn");
+        const pLike = document.getElementById("likes-count");
+        const pStatus = document.getElementById("status-msg");
+
+        function handleLike() {
+            likes++;
+            pLike.textContent = `Likes: ${likes}`;
+            pulsante.textContent = "Liked! 👍";
+            pulsante.style.backgroundColor = "lightgreen";
+            if (likes >= 5) {
+                pStatus.textContent = "Post popolare!";
+                pStatus.style.color = "blue";
+            }
         }
-        
+        pulsante.onclick = handleLike;
     </script>
 </body>
 </html>

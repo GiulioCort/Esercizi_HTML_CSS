@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controllo Password Semplice</title>
+</head>
+<body>
+    <h3>Accesso Utente</h3>
+    <p>Username:
+        <input type="text" id="campo-user">
+    </p>
+    <input type="checkbox" id="accetta-regole"> Accetto il regolamento <br><br>
+
+    <button id="btn-accedi">Entra</button>
+    <p id="stato-accesso"></p>
+
+    <script>
+        const userInput = document.querySelector("#campo-user");
+        const regole = document.querySelector("#accetta-regole");
+        const accedi = document.querySelector("#btn-accedi");
+        const risultato = document.querySelector("#stato-accesso");
+
+        function accesso() {
+            if (userInput.value == "") {
+                risultato.innerHTML = "Inserisci un username";
+                risultato.style.color = "red";
+            } else if (!regole.checked) {
+                risultato.innerHTML = "Devi accettare il regolamento";
+                risultato.style.color = "orange";
+            } else {
+                risultato.innerHTML = `Benvenuto, ${userInput.value}`;
+                risultato.style.color = "green";
+            }
+        }
+        accedi.onclick = accesso;
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatore con Soglia e Reset</title>
+</head>
+<body>
+    <h3>Contatore Carrello</h3>
+    <p id="quantita">Articoli: 0</p>
+    <p id="avviso"></p>
+    <button id="btn-piu">+1</button>
+    <button id="btn-meno">-1</button>
+    <button id="btn-reset">Svuota</button>
+
+    <script>
+        let conteggio = 0;
+        const pCont = document.querySelector("#quantita");
+        const pAvviso = document.querySelector("#avviso");
+
+        const btnP = document.querySelector("#btn-piu");
+        const btnM = document.querySelector("#btn-meno");
+        const btnSvuota = document.querySelector("#btn-reset");
+
+        function aggiungi() {
+            conteggio++;
+            pCont.innerHTML = `Articoli: ${conteggio}`;
+            if (conteggio >= 5) {
+                pAvviso.innerHTML = "Sconto sbloccato";
+                pAvviso.style.color = "green";
+            }
+        }
+        function diminuisci() {
+            if (conteggio > 0) {
+                conteggio--;
+            }
+            pCont.innerHTML = `Articoli: ${conteggio}`;
+            if (conteggio < 5) {
+                pAvviso.innerHTML = "";
+            }
+        }
+        function svuota() {
+            conteggio = 0;
+            pCont.innerHTML = `Articoli: ${conteggio}`;
+            pAvviso.innerHTML = "";
+        }
+
+        btnP.onclick = aggiungi;
+        btnM.onclick = diminuisci;
+        btnSvuota.onclick = svuota;
+    </script>
+</body>
+</html>

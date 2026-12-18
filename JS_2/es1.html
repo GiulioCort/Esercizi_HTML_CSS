@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semaforo interattivo</title>
+</head>
+<body>
+    <h3>Controllo Semaforo</h3>
+    <p id="stato-semaforo">Stato: Spento</p>
+    <button id="btn-rosso" style="background-color: red;">Rosso</button>
+    <button id="btn-giallo" style="background-color: yellow;">Giallo</button>
+    <button id="btn-verde" style="background-color: green;">Verde</button>
+
+    <script>
+        const par = document.querySelector("#stato-semaforo");
+        const btnR = document.querySelector("#btn-rosso");
+        const btnG = document.querySelector("#btn-giallo");
+        const btnV = document.querySelector("#btn-verde");
+
+        function rosso() {
+            par.innerHTML = "Stato: Rosso";
+            par.style.color = "red";
+            console.log("Rosso");
+        }
+        function giallo() {
+            par.innerHTML = "Stato: Giallo";
+            par.style.color = "yellow";
+            console.log("Giallo");
+        }
+        function verde() {
+            par.innerHTML = "Stato: Verde";
+            par.style.color = "green";
+            console.log("Verde");
+        }
+
+        btnR.onclick = rosso;
+        btnG.onclick = giallo;
+        btnV.onclick = verde;
+    </script>
+</body>
+</html>

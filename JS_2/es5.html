@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolo Spedizione</title>
+</head>
+<body>
+    <h3>Calcola Spedizione</h3>
+    <p>Peso pacco (kg):
+        <input type="number" id="peso-pacco" value="1">
+    </p>
+    <p>
+        <input type="radio" name="Spedizione" id="sped-standard"> Standard (5 euro)<br>
+        <input type="radio" name="Spedizione" id="sped-express"> Express (12 euro)
+    </p>
+    <button id="btn-calcola-sped">Calcola</button>
+    <p id="esito-spedizione"></p>
+
+    <script>
+        const pesoInput = document.querySelector("#peso-pacco");
+        const standard = document.querySelector("#sped-standard");
+        const express = document.querySelector("#sped-express");
+        const calcola = document.querySelector("#btn-calcola-sped");
+        const risultato = document.querySelector("#esito-spedizione");
+
+        function esegui() {
+            let peso = Number(pesoInput.value);
+            let prezzo;
+            if (standard.checked) {prezzo = 5;}
+            else if (express.checked) {prezzo = 12;}
+            
+            if (peso > 10) {prezzo += 4;}
+
+            risultato.innerHTML = `Costo finale spedizione: ${prezzo} euro`;
+        }
+        calcola.onclick = esegui;
+    </script>
+</body>
+</html>

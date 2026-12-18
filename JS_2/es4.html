@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuratore Pizza</title>
+</head>
+<body>
+    <h3>Ordina la tua Pizza</h3>
+    <p>Impasto: 
+        <select id="tipo-impasto">
+            <option value="8">Classico (8 euro)</option>
+            <option value="10">Integrale (10 euro)</option>
+        </select>
+    </p>
+    
+    <p>
+        <input type="checkbox" id="extra-mozzarella"> Doppia mozzarella (+2 euro)<br>
+        <input type="checkbox" id="extra-patatine"> Patatine (+3 euro)
+    </p>
+
+    <button id="btn-ordina">Calcola Totale</button>
+    <p id="risultato-ordine"></p>
+
+    <script>
+        const menu = document.querySelector("#tipo-impasto");
+        const mozz = document.querySelector("#extra-mozzarella");
+        const pat = document.querySelector("#extra-patatine");
+        const ordina = document.querySelector("#btn-ordina");
+        const risultato = document.querySelector("#risultato-ordine");
+
+        function esegui() {
+            let prezzo = Number(menu.value);
+            if (mozz.checked) {prezzo += 2;}
+            if (pat.checked) {prezzo += 3;}
+            
+            risultato.innerHTML = `Totale da pagare: ${prezzo} euro`;
+        }
+        ordina.onclick = esegui;
+    </script>
+</body>
+</html>
